@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gestion Financière — Choix d'Investissement</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<script src="assets/chart.umd.min.js"></script>
+<script src="assets/course.js"></script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
   :root{--bg:#0d0f14;--surface:#13161e;--surface2:#1a1e2a;--border:#252a38;--accent:#4f9cf9;--accent2:#f97b4f;--accent3:#63e6a0;--accent4:#f9e44f;--text:#e8ecf4;--text2:#8892a4;--text3:#5a6478;--danger:#f95f5f;}
   *{margin:0;padding:0;box-sizing:border-box;}
   body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
@@ -95,6 +95,7 @@
   .pill.pos{background:rgba(99,230,160,.2);color:var(--accent3);}
   .pill.neg{background:rgba(249,95,95,.2);color:var(--danger);}
 </style>
+<link rel="stylesheet" href="assets/course.css">
 </head>
 <body>
 <header>
@@ -121,7 +122,8 @@
   <div class="section-hero">
     <h1>Choix d'Investissement</h1>
     <p>Application interactive — politique d'investissement, calcul des FNT, VAN, TRI, délai de récupération, analyse de sensibilité. Prof. C.J. Godlewski.</p>
-  </div>
+  </div><p class="note">TRI : « — » indique un taux non calculable ici. Les flux sans changement de signe ou avec plusieurs changements de signe nécessitent une analyse distincte ; aucun verdict ne doit être déduit du seul TRI dans ces cas.</p>
+  <details class="learning-tip"><summary>À essayer : la VAN</summary><p>Dans le simulateur de VAN, augmentez le taux d’actualisation sans changer les flux. Prévoyez le sens de variation de la VAN, puis vérifiez-le. Pour un investissement suivi de recettes positives, pourquoi les recettes lointaines valent-elles moins aujourd’hui ?</p><p>Essayez de répondre aux exercices avant de lire le corrigé, puis utilisez le quiz pour vous vérifier.</p></details>
   
   <div class="grid-3">
     <div class="card" style="cursor:pointer" onclick="go('politique')">
@@ -199,7 +201,7 @@
     <div class="card-title">Critères de décision — vue d'ensemble</div>
     <div class="grid-3">
       <div class="stat-box"><div style="font-size:1.5rem;margin-bottom:.5rem">💰</div><span class="stat-val" style="font-size:1rem;color:var(--accent3)">VAN &gt; 0</span><span class="stat-lbl">Valeur Actuelle Nette positive → projet créateur de valeur</span></div>
-      <div class="stat-box"><div style="font-size:1.5rem;margin-bottom:.5rem">📈</div><span class="stat-val" style="font-size:1rem;color:var(--accent)">TRI &gt; k</span><span class="stat-lbl">TRI supérieur au coût du capital → projet rentable</span></div>
+      <div class="stat-box"><div style="font-size:1.5rem;margin-bottom:.5rem">📈</div><span class="stat-val" style="font-size:1rem;color:var(--accent)">TRI &gt; k</span><span class="stat-lbl" title="— : taux non calculable ici ; vérifier les flux et les changements de signe">TRI supérieur au coût du capital → projet rentable</span></div>
       <div class="stat-box"><div style="font-size:1.5rem;margin-bottom:.5rem">⏱️</div><span class="stat-val" style="font-size:1rem;color:var(--accent2)">DR minimal</span><span class="stat-lbl">Délai de Récupération du capital investi le plus court</span></div>
     </div>
   </div>
@@ -411,7 +413,7 @@
       <div class="control-group" style="margin-top:.5rem"><label>VR nette IS à la dernière période (k€)</label><input type="number" id="vanVR" value="10" oninput="updateVAN()"></div>
       <div class="grid-3" style="margin-top:.75rem">
         <div class="stat-box"><span class="stat-val" id="vanResult">—</span><span class="stat-lbl">VAN (k€)</span></div>
-        <div class="stat-box"><span class="stat-val" id="vanTRI">—</span><span class="stat-lbl">TRI</span></div>
+        <div class="stat-box"><span class="stat-val" id="vanTRI">—</span><span class="stat-lbl" title="— : taux non calculable ici ; vérifier les flux et les changements de signe">TRI</span></div>
         <div class="stat-box"><span class="stat-val" id="vanDR">—</span><span class="stat-lbl">DR (années)</span></div>
       </div>
       <div id="vanVerdict" style="margin-top:.75rem"></div>
@@ -459,7 +461,7 @@
     <div class="card-title"><span class="badge orange">Simulateur TRI &amp; TRIM</span></div>
     <div class="grid-2">
       <div>
-        <div class="control-group"><label>Capital investi I₀ (k€)</label><input type="number" id="triI0" value="600" oninput="updateTRI()"></div>
+        <div class="control-group"><label>Capital investi I₀ (k€)</label><input type="number" id="triI0" value="6000" oninput="updateTRI()"></div>
         <div class="control-group"><label>Taux de rejet / CMPC (%)</label><div class="range-row"><input type="range" id="triK" min="1" max="20" step=".5" value="8" oninput="updateTRI()"><span class="range-val" id="triKV">8.0%</span></div></div>
         <div class="control-group"><label>Taux de réinvestissement TRIM (%)</label><div class="range-row"><input type="range" id="triR" min="1" max="15" step=".5" value="4" oninput="updateTRI()"><span class="range-val" id="triRV">4.0%</span></div></div>
         <div class="control-group"><label>Nombre de périodes</label><input type="number" id="triN" value="6" min="1" max="10" oninput="updateTRI(); buildTRIInputs();"></div>
@@ -468,8 +470,8 @@
       </div>
       <div>
         <div class="grid-2" style="margin-bottom:1rem">
-          <div class="stat-box"><span class="stat-val" id="triTRI">—</span><span class="stat-lbl">TRI classique</span></div>
-          <div class="stat-box"><span class="stat-val" id="triTRIM">—</span><span class="stat-lbl">TRI Global (TRIM)</span></div>
+          <div class="stat-box"><span class="stat-val" id="triTRI">—</span><span class="stat-lbl" title="— : taux non calculable ici ; vérifier les flux et les changements de signe">TRI classique</span></div>
+          <div class="stat-box"><span class="stat-val" id="triTRIM">—</span><span class="stat-lbl" title="— : taux non calculable ici ; vérifier les flux et les changements de signe">TRI Global (TRIM)</span></div>
           <div class="stat-box"><span class="stat-val" id="triVAN">—</span><span class="stat-lbl">VAN au taux k</span></div>
           <div class="stat-box"><span class="stat-val" id="triVF">—</span><span class="stat-lbl">Valeur finale (TRIM)</span></div>
         </div>
@@ -554,8 +556,8 @@
         <div class="grid-2">
           <div class="stat-box"><span class="stat-val" id="abVANA">—</span><span class="stat-lbl">VAN Projet A</span></div>
           <div class="stat-box"><span class="stat-val" id="abVANB">—</span><span class="stat-lbl">VAN Projet B</span></div>
-          <div class="stat-box"><span class="stat-val" id="abTRIA">—</span><span class="stat-lbl">TRI Projet A</span></div>
-          <div class="stat-box"><span class="stat-val" id="abTRIB">—</span><span class="stat-lbl">TRI Projet B</span></div>
+          <div class="stat-box"><span class="stat-val" id="abTRIA">—</span><span class="stat-lbl" title="— : taux non calculable ici ; vérifier les flux et les changements de signe">TRI Projet A</span></div>
+          <div class="stat-box"><span class="stat-val" id="abTRIB">—</span><span class="stat-lbl" title="— : taux non calculable ici ; vérifier les flux et les changements de signe">TRI Projet B</span></div>
         </div>
         <div id="abVerdict" style="margin-top:.75rem"></div>
       </div>
@@ -597,7 +599,7 @@
       <div class="control-group"><label>Taux de base (%)</label><div class="range-row"><input type="range" id="sensK" min="2" max="20" step=".5" value="8" oninput="updateSens()"><span class="range-val" id="sensKV">8.0%</span></div></div>
       <div class="grid-3" style="margin-top:.75rem">
         <div class="stat-box"><span class="stat-val" id="sensVANBase">—</span><span class="stat-lbl">VAN de base</span></div>
-        <div class="stat-box"><span class="stat-val" id="sensTRI">—</span><span class="stat-lbl">TRI</span></div>
+        <div class="stat-box"><span class="stat-val" id="sensTRI">—</span><span class="stat-lbl" title="— : taux non calculable ici ; vérifier les flux et les changements de signe">TRI</span></div>
         <div class="stat-box"><span class="stat-val" id="sensMargeS">—</span><span class="stat-lbl">Marge de sécurité</span></div>
       </div>
     </div>
@@ -674,7 +676,7 @@
       <div class="card-title"><span class="badge green">Critères de décision (k=8%)</span></div>
       <div class="grid-4">
         <div class="stat-box"><span class="stat-val" id="ex9VAN">—</span><span class="stat-lbl">VAN (k€)</span></div>
-        <div class="stat-box"><span class="stat-val" id="ex9TRI">—</span><span class="stat-lbl">TRI</span></div>
+        <div class="stat-box"><span class="stat-val" id="ex9TRI">—</span><span class="stat-lbl" title="— : taux non calculable ici ; vérifier les flux et les changements de signe">TRI</span></div>
         <div class="stat-box"><span class="stat-val" id="ex9DR">—</span><span class="stat-lbl">DR (années)</span></div>
         <div class="stat-box"><span class="stat-val" id="ex9Verdict" style="font-size:1rem">—</span><span class="stat-lbl">Décision</span></div>
       </div>
@@ -711,8 +713,8 @@
       <div class="theory-block" style="margin-top:.75rem" id="ex10Comment">—</div>
       <div class="grid-4" style="margin-top:.75rem">
         <div class="stat-box"><span class="stat-val" style="color:var(--accent3)">+472 k€</span><span class="stat-lbl">VAN</span></div>
-        <div class="stat-box"><span class="stat-val" id="ex10TRIdisplay">—</span><span class="stat-lbl">TRI classique</span></div>
-        <div class="stat-box"><span class="stat-val" id="ex10TRIMdisplay">—</span><span class="stat-lbl">TRIM (r=4%)</span></div>
+        <div class="stat-box"><span class="stat-val" id="ex10TRIdisplay">—</span><span class="stat-lbl" title="— : taux non calculable ici ; vérifier les flux et les changements de signe">TRI classique</span></div>
+        <div class="stat-box"><span class="stat-val" id="ex10TRIMdisplay">—</span><span class="stat-lbl" title="— : taux non calculable ici ; vérifier les flux et les changements de signe">TRIM (r=4%)</span></div>
         <div class="stat-box"><span class="stat-val" style="color:var(--accent)">8.0%</span><span class="stat-lbl">Taux exigé (k)</span></div>
       </div>
     </div>
@@ -750,7 +752,7 @@
       </div>
       <div class="grid-3" style="margin-top:.75rem">
         <div class="stat-box"><span class="stat-val" id="ex11VAN">—</span><span class="stat-lbl">VAN (k=12%)</span></div>
-        <div class="stat-box"><span class="stat-val" id="ex11TRI">—</span><span class="stat-lbl">TRI</span></div>
+        <div class="stat-box"><span class="stat-val" id="ex11TRI">—</span><span class="stat-lbl" title="— : taux non calculable ici ; vérifier les flux et les changements de signe">TRI</span></div>
         <div class="stat-box"><span class="stat-val" id="ex11Verdict" style="font-size:1rem">—</span><span class="stat-lbl">Décision</span></div>
       </div>
     </div>
@@ -776,8 +778,8 @@
           <div class="grid-2">
             <div class="stat-box"><span class="stat-val" id="p12VAN1">—</span><span class="stat-lbl">VAN P1</span></div>
             <div class="stat-box"><span class="stat-val" id="p12VAN2">—</span><span class="stat-lbl">VAN P2</span></div>
-            <div class="stat-box"><span class="stat-val" id="p12TRI1">—</span><span class="stat-lbl">TRI P1</span></div>
-            <div class="stat-box"><span class="stat-val" id="p12TRI2">—</span><span class="stat-lbl">TRI P2</span></div>
+            <div class="stat-box"><span class="stat-val" id="p12TRI1">—</span><span class="stat-lbl" title="— : taux non calculable ici ; vérifier les flux et les changements de signe">TRI P1</span></div>
+            <div class="stat-box"><span class="stat-val" id="p12TRI2">—</span><span class="stat-lbl" title="— : taux non calculable ici ; vérifier les flux et les changements de signe">TRI P2</span></div>
           </div>
           <div class="stat-box" style="margin-top:.75rem"><span class="stat-val" id="p12Fisher">—</span><span class="stat-lbl">Taux d'indifférence (Fisher)</span></div>
         </div>
@@ -833,18 +835,7 @@ function fp(v){return f(v*100,2,'%');}
 function fc(v,d=1){return f(v,d,' k€');}
 function colorVal(v){return v>0?'var(--accent3)':v<0?'var(--danger)':'var(--accent4)';}
 
-function calcTRI(fluxes,guess=0.1){
-  let r=guess;
-  for(let i=0;i<300;i++){
-    let fv=0,dv=0;
-    fluxes.forEach((fi,t)=>{fv+=fi/((1+r)**t);dv+=-t*fi/((1+r)**(t+1));});
-    if(Math.abs(dv)<1e-14)break;
-    const nr=r-fv/dv;
-    if(Math.abs(nr-r)<1e-9){r=nr;break;}
-    r=Math.max(-0.99,Math.min(10,nr));
-  }
-  return r;
-}
+function calcTRI(fluxes) { return courseTRI(fluxes); }
 function calcVAN(fluxes,k){return fluxes.reduce((s,f,t)=>s+f/((1+k)**t),0);}
 function calcDR(I0,fnts,k){
   let cum=0;
@@ -942,7 +933,7 @@ function buildFNTInputs(){
   updateFNTCalc();
 }
 function updateFNTCalc(){
-  const I=+document.getElementById('fntI').value||900;
+  const I=Number(document.getElementById('fntI').value);
   const n=+document.getElementById('fntN').value||5;
   const IS=+document.getElementById('fntIS').value/100;
   const VR=+document.getElementById('fntVR').value||0;
@@ -950,8 +941,8 @@ function updateFNTCalc(){
   const DAP=I/n;
   const head=document.getElementById('fntCalcHead');
   head.innerHTML=`<th>Poste (k€)</th>`+Array.from({length:n},(_,i)=>`<th>An ${i+1}</th>`).join('');
-  const CAs=Array.from({length:n},(_,i)=>+(document.getElementById('fntCAInputs-'+i)||{value:900}).value||900);
-  const CHs=Array.from({length:n},(_,i)=>+(document.getElementById('fntChargeInputs-'+i)||{value:400}).value||400);
+  const CAs=Array.from({length:n},(_,i)=>Number((document.getElementById('fntCAInputs-'+i)||{value:900}).value));
+  const CHs=Array.from({length:n},(_,i)=>Number((document.getElementById('fntChargeInputs-'+i)||{value:400}).value));
   const EBEs=CAs.map((ca,i)=>ca-CHs[i]);
   const RNs=EBEs.map(e=>e-DAP);
   const ISs=RNs.map(rn=>Math.max(0,rn)*IS);
@@ -981,12 +972,12 @@ function buildFluxInputs(){
 function getVANFluxes(){
   const n=+document.getElementById('vanN').value||5;
   const vr=+document.getElementById('vanVR').value||0;
-  const fs=Array.from({length:n},(_,i)=>+(document.getElementById('vf-'+i)||{value:240}).value||240);
+  const fs=Array.from({length:n},(_,i)=>Number((document.getElementById('vf-'+i)||{value:240}).value));
   fs[n-1]+=vr;
   return fs;
 }
 function updateVAN(){
-  const I0=+document.getElementById('vanI0').value||900;
+  const I0=Number(document.getElementById('vanI0').value);
   const k=+document.getElementById('vanK').value/100;
   document.getElementById('vanKV').textContent=(k*100).toFixed(1)+'%';
   const fnts=getVANFluxes();
@@ -1024,19 +1015,19 @@ function buildTRIInputs(){
   document.getElementById('triFluxInputs').innerHTML=Array.from({length:n},(_,i)=>`<input type="number" id="tf-${i}" value="${triFluxDefault[i]||1400}" oninput="updateTRI()">`).join('');
 }
 function updateTRI(){
-  const I0=+document.getElementById('triI0').value||6000;
+  const I0=Number(document.getElementById('triI0').value);
   const k=+document.getElementById('triK').value/100;
   const r=+document.getElementById('triR').value/100;
   const n=+document.getElementById('triN').value||6;
   document.getElementById('triKV').textContent=(k*100).toFixed(1)+'%';
   document.getElementById('triRV').textContent=(r*100).toFixed(1)+'%';
-  const fnts=Array.from({length:n},(_,i)=>+(document.getElementById('tf-'+i)||{value:1400}).value||1400);
+  const fnts=Array.from({length:n},(_,i)=>Number((document.getElementById('tf-'+i)||{value:1400}).value));
   const allF=[-I0,...fnts];
   const tri=calcTRI(allF);
   const van=calcVAN(allF,k);
   // TRIM: réinvestissement des FNT au taux r
   const vf=fnts.reduce((s,fi,i)=>s+fi*((1+r)**(n-1-i)),0);
-  const trim=Math.pow(vf/I0,1/n)-1;
+  const trim=I0>0 && vf>0 && fnts.every(v=>v>=0) ? Math.pow(vf/I0,1/n)-1 : NaN;
   document.getElementById('triTRI').textContent=fp(tri);
   document.getElementById('triTRI').style.color=tri>k?'var(--accent3)':'var(--danger)';
   document.getElementById('triTRIM').textContent=fp(trim);
@@ -1045,9 +1036,11 @@ function updateTRI(){
   document.getElementById('triVAN').style.color=colorVal(van);
   document.getElementById('triVF').textContent=fc(vf);
   const vd=document.getElementById('triVerdict');
-  if(tri>k){vd.innerHTML='<div class="verdict accept">✅ TRI '+fp(tri)+' > k '+fp(k)+' — Projet acceptable</div>';}
+  if(!Number.isFinite(tri)){vd.innerHTML='<div class="verdict warn">TRI non calculable ici : vérifiez les flux et utilisez la VAN pour poursuivre l’analyse.</div>';}
+  else if(Math.abs(tri-k)<1e-9){vd.innerHTML='<div class="verdict warn">TRI égal au coût du capital — projet à l’équilibre.</div>';}
+  else if(tri>k){vd.innerHTML='<div class="verdict accept">✅ TRI '+fp(tri)+' > k '+fp(k)+' — Projet acceptable</div>';}
   else{vd.innerHTML='<div class="verdict reject">❌ TRI '+fp(tri)+' < k '+fp(k)+' — Projet rejeté</div>';}
-  if(trim<tri){vd.innerHTML+=`<div class="verdict warn" style="margin-top:.4rem">⚠️ TRIM (${fp(trim)}) < TRI (${fp(tri)}) — TRI surestimait la rentabilité</div>`;}
+  if(trim<tri){vd.innerHTML+=`<div class="verdict warn" style="margin-top:.4rem">⚠️ TRIM (${fp(trim)}) < TRI (${fp(tri)}) — le taux de réinvestissement retenu donne un rendement global inférieur</div>`;}
   // Chart VAN vs taux
   const rates=Array.from({length:41},(_,i)=>i);
   const vans=rates.map(rat=>calcVAN(allF,rat/100));
@@ -1069,11 +1062,11 @@ function buildDRInputs(){
   document.getElementById('drFluxInputs').innerHTML=Array.from({length:n},(_,i)=>`<input type="number" id="drf-${i}" value="${drFluxDefault[i]||240}" oninput="updateDR()">`).join('');
 }
 function updateDR(){
-  const I0=+document.getElementById('drI0').value||900;
+  const I0=Number(document.getElementById('drI0').value);
   const k=+document.getElementById('drK').value/100;
   const n=+document.getElementById('drN').value||5;
   document.getElementById('drKV').textContent=(k*100).toFixed(1)+'%';
-  const fnts=Array.from({length:n},(_,i)=>+(document.getElementById('drf-'+i)||{value:240}).value||240);
+  const fnts=Array.from({length:n},(_,i)=>Number((document.getElementById('drf-'+i)||{value:240}).value));
   let cum=0; const rows=[];
   for(let t=0;t<n;t++){
     const fact=fnts[t]/((1+k)**(t+1));
@@ -1142,10 +1135,10 @@ updateAB();
 // SENSIBILITE
 // ════════════════════════════════════
 function updateSens(){
-  const I0=+document.getElementById('sensI0').value||900;
-  const FNTbase=+document.getElementById('sensFNT').value||240;
+  const I0=Number(document.getElementById('sensI0').value);
+  const FNTbase=Number(document.getElementById('sensFNT').value);
   const n=+document.getElementById('sensN').value||5;
-  const VR=+document.getElementById('sensVR').value||10;
+  const VR=Number(document.getElementById('sensVR').value);
   const k=+document.getElementById('sensK').value/100;
   document.getElementById('sensKV').textContent=(k*100).toFixed(1)+'%';
   const makeFNTs=(fnt,vr)=>{const a=Array(n).fill(fnt);a[n-1]+=vr;return a;};
@@ -1314,14 +1307,14 @@ let qScore=0,qAns=new Array(QD.length).fill(false);
 function renderQuiz(){
   document.getElementById('quizContainer').innerHTML=QD.map((q,qi)=>`
     <div class="card"><div class="quiz-q">${qi+1}. ${q.q}</div>
-    ${q.opts.map((o,oi)=>`<div class="quiz-opt" id="qo-${qi}-${oi}" onclick="ansQ(${qi},${oi})">${o}</div>`).join('')}
-    <div class="quiz-feedback" id="qfb-${qi}"></div></div>`).join('');
+    ${q.opts.map((o,oi)=>`<button type="button" class="quiz-opt" id="qo-${qi}-${oi}" onclick="ansQ(${qi},${oi})">${o}</button>`).join('')}
+    <div class="quiz-feedback" role="status" aria-live="polite" id="qfb-${qi}"></div></div>`).join('');
   document.getElementById('qTotal').textContent=QD.length;
 }
 function ansQ(qi,oi){
   if(qAns[qi])return;qAns[qi]=true;
   const q=QD[qi];
-  document.querySelectorAll(`[id^="qo-${qi}-"]`).forEach(e=>e.style.pointerEvents='none');
+  document.querySelectorAll(`[id^="qo-${qi}-"]`).forEach(e=>{e.style.pointerEvents='none';e.setAttribute('aria-disabled','true');});
   document.getElementById(`qo-${qi}-${oi}`).classList.add(oi===q.ans?'correct':'wrong');
   if(oi!==q.ans)document.getElementById(`qo-${qi}-${q.ans}`).classList.add('correct');
   const fb=document.getElementById(`qfb-${qi}`);

@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gestion Financière — Choix de Financement</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<script src="assets/chart.umd.min.js"></script>
+<script src="assets/course.js"></script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
 
   :root {
     --bg: #0d0f14; --surface: #13161e; --surface2: #1a1e2a; --border: #252a38;
@@ -110,6 +110,7 @@
   .pill.neg { background:rgba(249,95,95,0.2); color:var(--danger); }
   .pill.neu { background:rgba(249,228,79,0.2); color:var(--accent4); }
 </style>
+<link rel="stylesheet" href="assets/course.css">
 </head>
 <body>
 
@@ -135,7 +136,8 @@
   <div class="section-hero">
     <h1>Choix de Financement</h1>
     <p>Application interactive — financement par capital, dette, coût de revient, CMPC et structure financière optimale. Prof. C.J. Godlewski.</p>
-  </div>
+  </div><p class="note">TRI : « — » indique un taux non calculable ici. Les flux sans changement de signe ou avec plusieurs changements de signe nécessitent une analyse distincte ; aucun verdict ne doit être déduit du seul TRI dans ces cas.</p>
+  <details class="learning-tip"><summary>À essayer : le coût du capital</summary><p>Dans le simulateur du CMPC, faites varier un seul paramètre à la fois. Avant de regarder le résultat, demandez-vous quel coût ou quel poids change dans la formule. Les autres hypothèses restent-elles plausibles ?</p><p>Essayez de répondre aux exercices avant de lire le corrigé, puis utilisez le quiz pour vous vérifier.</p></details>
   
   <div class="grid-3">
     <div class="card" style="cursor:pointer" onclick="go('capital')">
@@ -432,7 +434,7 @@
         </table>
       </div>
       <div class="grid-3" style="margin-top:1rem">
-        <div class="stat-box"><span class="stat-val" id="exBancTRI">—</span><span class="stat-lbl">TRI = Coût de revient</span></div>
+        <div class="stat-box"><span class="stat-val" id="exBancTRI">—</span><span class="stat-lbl" title="— : taux non calculable ici ; vérifier les flux et les changements de signe">TRI = Coût de revient</span></div>
         <div class="stat-box"><span class="stat-val" style="color:var(--accent3)">3.0%</span><span class="stat-lbl">Taux ap. IS (sans frais)</span></div>
         <div class="stat-box"><span class="stat-val" id="exBancDiff">—</span><span class="stat-lbl">Impact des frais</span></div>
       </div>
@@ -455,7 +457,7 @@
         </table>
       </div>
       <div class="grid-3" style="margin-top:1rem">
-        <div class="stat-box"><span class="stat-val" id="exObligTRI">—</span><span class="stat-lbl">TRI = Coût de revient</span></div>
+        <div class="stat-box"><span class="stat-val" id="exObligTRI">—</span><span class="stat-lbl" title="— : taux non calculable ici ; vérifier les flux et les changements de signe">TRI = Coût de revient</span></div>
         <div class="stat-box"><span class="stat-val" style="color:var(--accent3)">4.0%</span><span class="stat-lbl">Taux ap. IS (sans frais)</span></div>
         <div class="stat-box"><span class="stat-val" id="exObligDiff">—</span><span class="stat-lbl">Impact des frais</span></div>
       </div>
@@ -1161,18 +1163,7 @@ updateBancaire();
 // ══════════════════════════════════════════════════
 // TRI (Newton)
 // ══════════════════════════════════════════════════
-function calcTRI(fluxes) {
-  let r=0.05;
-  for(let iter=0;iter<200;iter++){
-    let f=0,df=0;
-    fluxes.forEach((fi,t)=>{ f+=fi/((1+r)**t); df+=-t*fi/((1+r)**(t+1)); });
-    if(Math.abs(df)<1e-15) break;
-    const nr=r-f/df;
-    if(Math.abs(nr-r)<1e-9) { r=nr; break; }
-    r=nr;
-  }
-  return r;
-}
+function calcTRI(fluxes) { return courseTRI(fluxes); }
 
 // ══════════════════════════════════════════════════
 // OBLIGATIONS
@@ -1597,15 +1588,15 @@ let score=0, answered=new Array(quizData.length).fill(false);
 function renderQuiz(){
   document.getElementById('quizContainer').innerHTML=quizData.map((q,qi)=>`
     <div class="card"><div class="quiz-q">${qi+1}. ${q.q}</div>
-    ${q.opts.map((o,oi)=>`<div class="quiz-opt" id="qopt-${qi}-${oi}" onclick="ansQ(${qi},${oi})">${o}</div>`).join('')}
-    <div class="quiz-feedback" id="qfb-${qi}"></div></div>`).join('');
+    ${q.opts.map((o,oi)=>`<button type="button" class="quiz-opt" id="qopt-${qi}-${oi}" onclick="ansQ(${qi},${oi})">${o}</button>`).join('')}
+    <div class="quiz-feedback" role="status" aria-live="polite" id="qfb-${qi}"></div></div>`).join('');
   document.getElementById('quizTotal').textContent=quizData.length;
 }
 function ansQ(qi,oi){
   if(answered[qi]) return;
   answered[qi]=true;
   const q=quizData[qi];
-  document.querySelectorAll(`[id^="qopt-${qi}-"]`).forEach(e=>e.style.pointerEvents='none');
+  document.querySelectorAll(`[id^="qopt-${qi}-"]`).forEach(e=>{e.style.pointerEvents='none';e.setAttribute('aria-disabled','true');});
   document.getElementById(`qopt-${qi}-${oi}`).classList.add(oi===q.ans?'correct':'wrong');
   if(oi!==q.ans) document.getElementById(`qopt-${qi}-${q.ans}`).classList.add('correct');
   const fb=document.getElementById(`qfb-${qi}`);

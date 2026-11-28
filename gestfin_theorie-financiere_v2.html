@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gestion Financière — Théorie Financière Interactive</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+<script src="assets/chart.umd.min.js"></script>
+<script src="assets/course.js"></script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
 
   :root {
     --bg: #0d0f14;
@@ -382,6 +382,7 @@
     margin-top: 0.5rem;
   }
 </style>
+<link rel="stylesheet" href="assets/course.css">
 </head>
 <body>
 
@@ -408,6 +409,7 @@
     <h1>Théorie Financière</h1>
     <p>Application interactive couvrant la théorie du portefeuille de Markowitz, la décomposition du risque, le bêta et le MEDAF. Cours de Prof. C.J. Godlewski.</p>
   </div>
+  <details class="learning-tip"><summary>À essayer : la diversification</summary><p>Dans « Portefeuille à deux actifs », gardez les autres paramètres fixes et diminuez la corrélation. Prévoyez le sens de variation du risque, puis vérifiez-le sur le graphique. Le rendement espéré change-t-il ?</p><p>Essayez de répondre aux exercices avant de lire le corrigé, puis utilisez le quiz pour vous vérifier.</p></details>
   
   <div class="grid-3">
     <div class="card" style="cursor:pointer" onclick="showSection('risque')">
@@ -1257,6 +1259,7 @@ function calcPF(er1, er2, sig1, sig2, rho, w) {
 function wStar(sig1, sig2, rho) {
   const num = sig2*sig2 - rho*sig1*sig2;
   const den = sig1*sig1 + sig2*sig2 - 2*rho*sig1*sig2;
+  if (Math.abs(den) < 1e-14) return NaN; // All weights have the same variance.
   return Math.max(0, Math.min(1, num / den));
 }
 
@@ -1281,7 +1284,7 @@ function updatePortfolio() {
   document.getElementById('pfER').textContent = (erP*100).toFixed(1) + '%';
   document.getElementById('pfSig').textContent = (sigP*100).toFixed(1) + '%';
   document.getElementById('pfVar').textContent = (vP*100).toFixed(2) + '%';
-  document.getElementById('pfWStar').textContent = (ws*100).toFixed(1) + '%';
+  document.getElementById('pfWStar').textContent = Number.isFinite(ws) ? (ws*100).toFixed(1) + '%' : 'Tous les poids';
 
   // Curve chart
   const weights = Array.from({length: 101}, (_, i) => i/100);
@@ -1563,9 +1566,9 @@ function renderQuiz() {
     <div class="card" id="quiz-card-${qi}">
       <div class="quiz-q">${qi+1}. ${q.q}</div>
       ${q.opts.map((opt, oi) => `
-        <div class="quiz-opt" id="qopt-${qi}-${oi}" onclick="answerQuiz(${qi},${oi})">${opt}</div>
+        <button type="button" class="quiz-opt" id="qopt-${qi}-${oi}" onclick="answerQuiz(${qi},${oi})">${opt}</button>
       `).join('')}
-      <div class="quiz-feedback" id="qfb-${qi}"></div>
+      <div class="quiz-feedback" role="status" aria-live="polite" id="qfb-${qi}"></div>
     </div>
   `).join('');
   document.getElementById('quizTotal').textContent = quizData.length;
@@ -1576,7 +1579,7 @@ function answerQuiz(qi, oi) {
   quizAnswered[qi] = true;
   const q = quizData[qi];
   const fb = document.getElementById(`qfb-${qi}`);
-  document.querySelectorAll(`[id^="qopt-${qi}-"]`).forEach(el => el.style.pointerEvents = 'none');
+  document.querySelectorAll(`[id^="qopt-${qi}-"]`).forEach(el => { el.style.pointerEvents = 'none'; el.setAttribute('aria-disabled', 'true'); });
   const optEl = document.getElementById(`qopt-${qi}-${oi}`);
   const corrEl = document.getElementById(`qopt-${qi}-${q.ans}`);
   if (oi === q.ans) {

@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Applications interactives - Gestion financiere L2 AES</title>
+  <title>Applications interactives - Gestion financière L2 AES</title>
   <style>
+    a:focus-visible { outline: 3px solid #f9c74f; outline-offset: 4px; }
     :root {
-      --bg: #f5f1ea;
-      --panel: #fffdf8;
-      --ink: #1b2733;
-      --muted: #66727d;
-      --line: #d8d1c5;
-      --accent: #0c6b73;
-      --accent-soft: #dff1f3;
+      --bg: #0d0f14;
+      --panel: #13161e;
+      --ink: #e8ecf4;
+      --muted: #aab4c5;
+      --line: #30384a;
+      --accent: #4f9cf9;
+      --accent-soft: #1a2b44;
       --warn-bg: #fff4dd;
       --warn-line: #e7c36d;
       --warn-ink: #7a5a12;
@@ -24,9 +25,7 @@
       margin: 0;
       font-family: Georgia, "Times New Roman", serif;
       color: var(--ink);
-      background:
-        radial-gradient(circle at top right, #ebe4d8 0, transparent 28%),
-        linear-gradient(180deg, #f7f3ed 0%, #f1ebe2 100%);
+      background: var(--bg);
     }
 
     main {
@@ -111,7 +110,7 @@
     .card a {
       display: inline-block;
       padding: 10px 14px;
-      color: white;
+      color: #0d0f14;
       text-decoration: none;
       background: var(--accent);
       border-radius: 10px;
@@ -128,39 +127,38 @@
 <body>
   <main>
     <header>
-      <span class="kicker">Gestion financiere - L2 AES</span>
+      <span class="kicker">Gestion financière - L2 AES</span>
       <h1>Applications interactives</h1>
       <p class="lead">
-        Ces applications completent les slides, les exemples vus en seance et les feuilles d'exercices.
-        Elles sont pensees comme des supports d'entrainement et de visualisation pour les differents chapitres du cours.
+        Choisissez une notion à revoir, modifiez les paramètres d’un simulateur, puis vérifiez votre compréhension avec les exercices et le quiz. Ces ressources facultatives complètent le cours et les feuilles d’exercices.
       </p>
       <div class="disclaimer">
-        <strong>Avertissement.</strong> Applications a visee pedagogique. Les donnees, exemples, visualisations et calculs presentes sont des illustrations ou des instantanes indicatifs, susceptibles de ne pas etre a jour. Ils ne constituent ni un conseil financier, ni une recommandation d'investissement, ni une information de marche en temps reel.
+        <strong>Avertissement.</strong> Applications à visée pédagogique. Les données, exemples, visualisations et calculs présentés sont des illustrations ou des instantanés indicatifs, susceptibles de ne pas être à jour. Ils ne constituent ni un conseil financier, ni une recommandation d'investissement, ni une information de marché en temps réel.
       </div>
     </header>
 
     <section class="grid" aria-label="Applications du cours">
       <article class="card">
-        <h2>Theorie financiere</h2>
-        <p>Rentabilite, risque, diversification, portefeuille, beta et logique du MEDAF.</p>
-        <a href="gestfin_theorie-financiere_v2.html">Ouvrir l'application</a>
+        <h2>Théorie financière</h2>
+        <p>Rentabilité, risque, diversification, portefeuille, bêta et logique du MEDAF.</p>
+        <a href="gestfin_theorie-financiere_v2.html">Ouvrir l’application</a>
       </article>
 
       <article class="card">
         <h2>Financement</h2>
-        <p>Structure financiere, cout du capital, dette, capitaux propres et arbitrages de financement.</p>
-        <a href="gestfin_financement_v2.html">Ouvrir l'application</a>
+        <p>Structure financière, coût du capital, dette, capitaux propres et arbitrages de financement.</p>
+        <a href="gestfin_financement_v2.html">Ouvrir l’application</a>
       </article>
 
       <article class="card">
         <h2>Investissement</h2>
-        <p>Flux nets de tresorerie, VAN, TRI et principaux criteres de choix d'investissement.</p>
-        <a href="gestfin_investissement_v2.html">Ouvrir l'application</a>
+        <p>Flux nets de trésorerie, VAN, TRI et principaux critères de choix d'investissement.</p>
+        <a href="gestfin_investissement_v2.html">Ouvrir l’application</a>
       </article>
     </section>
 
     <footer>
-      Ressources complementaires destinees aux etudiants du cours de Gestion financiere - L2 AES. Prof. C.J. Godlewski.
+      Ressources complémentaires destinées aux étudiants du cours de Gestion financière - L2 AES. Prof. C.J. Godlewski.
     </footer>
   </main>
 </body>
